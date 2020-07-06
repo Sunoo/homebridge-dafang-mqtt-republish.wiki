@@ -1,0 +1,90 @@
+##  Prerequisites 
+
+1. Install Dafang Hacks using the [official instructions](https://github.com/EliasKotlyar/Xiaomi-Dafang-Hacks/blob/master/hacks/install_cfw.md).
+2. Install Homebridge using the [official instructions](https://github.com/homebridge/homebridge/wiki).
+3. Install homebridge-camera-ffmpeg using `sudo npm install -g homebridge-camera-ffmpeg --unsafe-perm`.
+4. Install homebridge-dafang-mqtt-republish using `sudo npm install -g homebridge-dafang-mqtt-republish`.
+5. Install Mosquitto on your device running Homebridge using `sudo apt install mosquitto mosquitto-clients`.
+6. Enable and start Mosquitto with `sudo systemctl enable mosquitto` and `sudo systemctl start mosquitto`.
+
+## Camera MQTT Configuration
+
+1. Connect to your camera via SSH.
+2. Make a copy of the example MQTT config: `cp /system/sdcard/config/mqtt.conf.dist /system/sdcard/config/mqtt.conf`
+3. Edit the /system/sdcard/config/mqtt.conf file following the snippet below.
+
+```
+# Options for mosquitto_sub & mosquitto_pub
+#USER=mqtt-user
+#PASS=mqtt-password
+HOST=10.0.1.190
+PORT=1883
+
+# Define a location
+LOCATION="dafang"
+
+# Define device name
+DEVICE_NAME="catcam"
+```
+
+4. By default Mosquitto does not require authentication, so you can comment out USER and PASS.
+5. Replace the IP after HOST with the IP address of your Homebridge device (Dafang Hacks does not include mDNS, so *.local style addresses will not work).
+6. The LOCATION and DEVICE_NAME fields can be anything you want as long as it is unique per camera, but I recommend making them something descriptive (the defaults work fine for a single camera).
+7. Navigate to your camera in a web browser.
+8. Under the 'Camera Controls' menu, toggle on both 'Motion Detection' and 'Motion - MQTT Message'.
+
+## homebridge-camera-ffmpeg Configuration
+
+1. Connect to Homebridge and add the section below to the `platforms: []` section of your config.json, either by using a web browser or connecting to the device via SSH.
+
+```
+        {
+            "platform": "Camera-ffmpeg",
+            "mqtt": "127.0.0.1",
+            "portmqtt": 1883,
+            "topic": "homebridge/motion",
+            "cameras": [
+                {
+                    "name": "Cat Food Camera",
+                    "motion": true,
+                    "motionTimeout": -1,
+                    "videoConfig": {
+                        "source": "-fflags +discardcorrupt -i rtsp://10.0.1.89:8554/unicast",
+                        "stillImageSource": "-i https://root:ismart12@10.0.1.89/cgi-bin/currentpic.cgi",
+                        "maxStreams": 1,
+                        "vcodec": "copy",
+                        "packetSize": 564,
+                        "audio": true
+                    }
+                }
+            ]
+        }
+```
+
+2. I recommend leaving most of these settings as they are, but 'mqtt', 'topic', 'motion', and 'motionTimeout' are the important fields to getting this working.
+3. The videoConfig section can be handled differently if you didn't follow my Dafang Hacks video section. If you did follow that, make sure you update the password and IP addresses with that of your camera.
+3. The 'name' value can be anything you want to identify the camera, this is what it will appear as in HomeKit.
+
+## homebridge-dafang-mqtt-republish Configuration
+
+1. Connect to Homebridge and add the section below to the `platforms: []` section of your config.json, either by using a web browser or connecting to the device via SSH.
+
+```
+        {
+            "platform": "dafangMqtt",
+            "server": "127.0.0.1",
+            "port": 1883,
+            "cameras": [
+                {
+                    "name": "Cat Food Camera",
+                    "dafang_topic": "dafang/catcam",
+                    "homebridge_topic": "homebridge/motion",
+                    "cooldown": 30
+                }
+            ]
+        }
+```
+
+2. Make sure that the 'name' value matches the one used in the homebridge-camera-ffmpeg section exactly.
+3. 'dafang_topic' is the 'LOCATION'/'DEVICE_NAME' you configured in the camera MQTT configuration section. If you left defaults for that values, this would be 'myhome/dafang'.
+4. 'homebridge_topic' needs to exactly match the 'topic' value from the homebridge-camera-ffmpeg section. I recommend leaving both at their defaults.
