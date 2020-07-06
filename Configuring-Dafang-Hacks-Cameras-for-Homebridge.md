@@ -33,6 +33,23 @@ DEVICE_NAME="catcam"
 7. Navigate to your camera in a web browser.
 8. Under the 'Camera Controls' menu, toggle on both 'Motion Detection' and 'Motion - MQTT Message'.
 
+## Camera Video/Audio Configuration (Optional)
+>This is how I've configured my camera, there are multiple 'right' ways to do this, but I've included this info for completeness.
+
+1. Navigate to your camera in a web browser.
+2. Under the 'Configuration' menu, select the 'Video' option.
+3. Blank out the 'Video username' and 'Video password' values.
+4. Set 'Video Size' to `1280x720`, 'bitrate' to `300` kbps, and 'Video format' to `VBR`.
+5. Set 'FrameRate to `10` per `1` second.
+6. Click 'Set'.
+7. Under the 'Configuration' menu, select the 'Audio' option.
+8. Set 'audio format' to `PCMU`.
+9. Set both 'in sample rate' and 'out sample rate' to `16000`.
+10. Set 'Filter' to `No filter` and disable both 'High pass filter' and 'AEC filter'.
+11. Make sure 'Volume' is at a reasonable level. Mine is about 80% across the bar.
+12. Click 'Set'.
+13. Under the 'System' menu, select the 'Reboot' option.
+
 ## homebridge-camera-ffmpeg Configuration
 
 1. Connect to Homebridge and add the section below to the `platforms: []` section of your config.json, either by using a web browser or connecting to the device via SSH.
@@ -62,7 +79,7 @@ DEVICE_NAME="catcam"
 ```
 
 2. I recommend leaving most of these settings as they are, but 'mqtt', 'topic', 'motion', and 'motionTimeout' are the important fields to getting this working.
-3. The videoConfig section can be handled differently if you didn't follow my Dafang Hacks video section. If you did follow that, make sure you update the password and IP addresses with that of your camera.
+3. The videoConfig section can be handled differently, especially if you didn't follow my camera video/audio section. However, make sure you update the password and IP addresses with that of your camera.
 3. The 'name' value can be anything you want to identify the camera, this is what it will appear as in HomeKit.
 
 ## homebridge-dafang-mqtt-republish Configuration
