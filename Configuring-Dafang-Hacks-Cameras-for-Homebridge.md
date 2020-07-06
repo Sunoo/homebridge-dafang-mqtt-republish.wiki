@@ -40,7 +40,7 @@ DEVICE_NAME="catcam"
 2. Under the 'Configuration' menu, select the 'Video' option.
 3. Blank out the 'Video username' and 'Video password' values.
 4. Set 'Video Size' to `1280x720`, 'bitrate' to `300` kbps, and 'Video format' to `VBR`.
-5. Set 'FrameRate to `10` per `1` second.
+5. Set 'FrameRate' to `10` per `1` second.
 6. Click 'Set'.
 7. Under the 'Configuration' menu, select the 'Audio' option.
 8. Set 'audio format' to `PCMU`.
@@ -68,7 +68,7 @@ DEVICE_NAME="catcam"
                     "videoConfig": {
                         "source": "-fflags +discardcorrupt -i rtsp://10.0.1.89:8554/unicast",
                         "stillImageSource": "-i https://root:ismart12@10.0.1.89/cgi-bin/currentpic.cgi",
-                        "maxStreams": 1,
+                        "maxStreams": 2,
                         "vcodec": "copy",
                         "packetSize": 564,
                         "audio": true
@@ -103,5 +103,5 @@ DEVICE_NAME="catcam"
 ```
 
 2. Make sure that the 'name' value matches the one used in the homebridge-camera-ffmpeg section exactly.
-3. 'dafang_topic' is the 'LOCATION'/'DEVICE_NAME' you configured in the camera MQTT configuration section. If you left defaults for that values, this would be 'myhome/dafang'.
+3. 'dafang_topic' is the 'LOCATION'/'DEVICE_NAME' you configured in the camera MQTT configuration section. If you left defaults for those values, this would be 'myhome/dafang'.
 4. 'homebridge_topic' needs to exactly match the 'topic' value from the homebridge-camera-ffmpeg section. I recommend leaving both at their defaults.
