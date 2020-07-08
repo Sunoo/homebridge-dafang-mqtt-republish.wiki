@@ -91,11 +91,11 @@ DEVICE_NAME="catcam"
             "platform": "dafangMqtt",
             "server": "127.0.0.1",
             "port": 1883,
+            "homebridge_topic": "homebridge/motion",
             "cameras": [
                 {
                     "name": "Cat Food Camera",
                     "dafang_topic": "dafang/catcam",
-                    "homebridge_topic": "homebridge/motion",
                     "cooldown": 30
                 }
             ]
