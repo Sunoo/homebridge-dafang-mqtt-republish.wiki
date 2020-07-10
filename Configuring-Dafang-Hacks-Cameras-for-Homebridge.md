@@ -106,3 +106,9 @@ DEVICE_NAME="catcam"
 3. 'dafang_topic' is the 'LOCATION'/'DEVICE_NAME' you configured in the camera MQTT configuration section. If you left defaults for those values, this would be 'myhome/dafang'.
 4. 'homebridge_topic' needs to exactly match the 'topic' value from the homebridge-camera-ffmpeg section. I recommend leaving both at their defaults.
 5. 'cooldown' is optional and is the number of seconds to wait after the camera reports the motion cleared. This is useful if you set up alerts in HomeKit based on the motion sensor, as I've found the camera is extremely aggressive about quickly clearing the motion status. Without the cooldown set, you're likely to get many alerts in a very short time.
+
+## Enabling Notifications on iOS Devices (Optional)
+
+1. On your device, open the Home app.
+2. Navigate to 'Home Settings', then 'Cameras & Doorbells', then your camera's name.
+3. Toggle on 'Activity Notifications'.
