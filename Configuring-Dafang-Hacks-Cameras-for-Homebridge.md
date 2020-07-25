@@ -59,12 +59,12 @@ DEVICE_NAME="catcam"
             "platform": "Camera-ffmpeg",
             "mqtt": "127.0.0.1",
             "portmqtt": 1883,
-            "topic": "homebridge/motion",
+            "topic": "homebridge",
             "cameras": [
                 {
                     "name": "Cat Food Camera",
                     "motion": true,
-                    "motionTimeout": -1,
+                    "motionTimeout": 0,
                     "videoConfig": {
                         "source": "-fflags +discardcorrupt -i rtsp://10.0.1.89:8554/unicast",
                         "stillImageSource": "-i https://root:ismart12@10.0.1.89/cgi-bin/currentpic.cgi",
