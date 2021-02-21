@@ -59,7 +59,6 @@ DEVICE_NAME="catcam"
             "platform": "Camera-ffmpeg",
             "mqtt": "127.0.0.1",
             "portmqtt": 1883,
-            "topic": "homebridge",
             "cameras": [
                 {
                     "name": "Cat Food Camera",
@@ -72,6 +71,12 @@ DEVICE_NAME="catcam"
                         "vcodec": "copy",
                         "packetSize": 564,
                         "audio": true
+                    },
+                    "mqtt": {
+                        "motionTopic": "dafang/catcam/motion",
+                        "motionMessage": "ON",
+                        "motionResetTopic": "dafang/catcam/motion",
+                        "motionResetMessage": "OFF"
                     }
                 }
             ]
@@ -79,8 +84,9 @@ DEVICE_NAME="catcam"
 ```
 
 2. I recommend leaving most of these settings as they are, but 'mqtt', 'topic', 'motion', and 'motionTimeout' are the important fields to getting this working.
-3. The videoConfig section can be handled differently, especially if you didn't follow my camera video/audio section. However, make sure you update the password and IP addresses with that of your camera.
-3. The 'name' value can be anything you want to identify the camera, this is what it will appear as in HomeKit.
+3. If you want to use cooldown to prevent the sensor from toggling rapidly, set 'cooldown' to the number of seconds you want (I recommend 30) and do not include the 'motionResetTopic' or 'motionResetMessage' settings.
+4. The videoConfig section can be handled differently, especially if you didn't follow my camera video/audio section. However, make sure you update the password and IP addresses with that of your camera.
+5. The 'name' value can be anything you want to identify the camera, this is what it will appear as in HomeKit.
 
 ## homebridge-dafang-mqtt-republish Configuration
 
@@ -91,12 +97,10 @@ DEVICE_NAME="catcam"
             "platform": "dafangMqtt",
             "server": "127.0.0.1",
             "port": 1883,
-            "homebridge_topic": "homebridge/motion",
             "cameras": [
                 {
                     "name": "Cat Food Camera",
                     "dafang_topic": "dafang/catcam",
-                    "cooldown": 30
                 }
             ]
         }
@@ -104,8 +108,7 @@ DEVICE_NAME="catcam"
 
 2. Make sure that the 'name' value matches the one used in the homebridge-camera-ffmpeg section exactly.
 3. 'dafang_topic' is the 'LOCATION'/'DEVICE_NAME' you configured in the camera MQTT configuration section. If you left defaults for those values, this would be 'myhome/dafang'.
-4. 'homebridge_topic' needs to exactly match the 'topic' value from the homebridge-camera-ffmpeg section. I recommend leaving both at their defaults.
-5. 'cooldown' is optional and is the number of seconds to wait after the camera reports the motion cleared. This is useful if you set up alerts in HomeKit based on the motion sensor, as I've found the camera is extremely aggressive about quickly clearing the motion status. Without the cooldown set, you're likely to get many alerts in a very short time.
+4. Enable whatever accessories you want to expose to HomeKit. Note that this plugin is no longer required if you only care about the motion sensor.
 
 ## Enabling Notifications on iOS Devices (Optional)
 
